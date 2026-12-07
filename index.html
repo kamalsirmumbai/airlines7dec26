@@ -1,0 +1,97 @@
+<html>
+	<head>
+		<title>
+			Indigo Airlines
+		</title>
+		<link rel="stylesheet"		href="mystyle.css" />
+		<link  rel="icon"			href="plane.png"/>
+	</head>
+	<body>	
+		<div class="nav">
+			<a href="index.html"> Home </a>
+			<a href="aboutus.html"> AboutUs </a>
+		</div>
+		<h1> Airticket Booking </h1>
+
+		<div class="fc">
+			<form onsubmit="calculate()">
+				<label for="amt"> Ticket Amount </label>
+				<input type="number"
+					step="0.01"
+					id= "amt"
+					placeholder="Enter Ticket Amount"
+				/>
+				<br/><br/>
+				<input type="checkbox"
+					id="seat"
+				/>Seat Selection (₹500)
+				<br/><br/>
+				<input type="checkbox"
+					id="food"
+				/>Food (₹200)
+				<br/><br/>
+				<input type="checkbox"
+					id="insurance"
+				/>Insurance (₹118)
+				<br/><br/>
+				<input type="submit"
+					value="Find Final Amount"
+				/>
+			</form>
+		</div>
+			<h2 id="msg"></h2>
+		<script>
+			function calculate()
+			{
+				event.preventDefault();
+
+				let amt = document.getElementById("amt");
+				let seat = document.getElementById("seat");
+				let food = document.getElementById("food");
+				let insurance = document.getElementById("insurance");
+				let msg = document.getElementById("msg");
+
+				if (amt.value === "")
+				{
+					alert("amt shud not be empty");
+					msg.textContent = "";
+					amt.focus();
+					return;
+				}
+
+				let a = parseFloat(amt.value);
+
+
+				if (a < 3000)
+				{
+					alert("invalidn amt ");
+					msg.textContent = "";
+					amt.focus();
+					return;
+				}
+
+				if (seat.checked)
+					a = a + 500;
+				if (food.checked)
+					a = a + 200;
+				if (insurance.checked)
+					a = a + 118;
+
+				ans = "Final Amount  = " + a.toFixed(2);
+				msg.textContent = ans;
+
+			}
+		</script>
+	</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

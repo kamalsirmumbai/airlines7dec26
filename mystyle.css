@@ -1,0 +1,38 @@
+* {
+	font-size:30px;
+	font-family: Cambria;
+	text-align:center;
+}
+
+body {
+	background-color:linen;
+}
+
+.nav {
+	background-color:black;
+}
+
+.nav a {
+	color:white;
+	text-decoration:none;
+	margin: 100px;
+}
+
+.fc {
+	border:solid;
+	padding:2%;
+	width: 60%;
+	margin:auto;
+	border-radius:30px;
+}
+
+input[type=checkbox]{
+	width:2%;
+	height:20px;
+}
+
+
+
+
+
+
